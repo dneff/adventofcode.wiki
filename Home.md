@@ -22,20 +22,20 @@ To implement a full development lifecycle using GitHub, we map common SDLC phase
 **Diagram – End-to-End Workflow:** The following diagram summarizes how GitHub tools link together in the development lifecycle (from idea to release):
 
 ```mermaid
-flowchart LR
-    A[New Idea / Requirement] --> |Create| B[GitHub Issue (backlog)];
-    B --> |Triaged & Added<br>to Board| C[GitHub Project Board<br>(Kanban)];
+flowchart
+    A[New Idea / Requirement] --> |Create| B["GitHub Issue (backlog)"];
+    B --> |Triaged & Added<br>to Board| C["GitHub Project Board<br>(Kanban)"];
     C --> |Pull from 'To Do'| D[Issue In Progress];
     D --> |Create branch| E[Feature Branch];
     E --> |Open| F[Pull Request];
-    F --> |Run CI & Tests<br>(GitHub Actions)| G[Auto Checks];
+    F --> |"Run CI & Tests<br>(GitHub Actions)"| G[Auto Checks];
     F --> |Code Review| H[Reviewers];
     G --> |All checks pass| I;
     H --> |Approved| I[Merge PR to Main];
     I --> |Auto-close linked Issue| J[Issue Closed];
-    I --> |Trigger CD (Actions)| K[Deploy to Environment];
-    K --> |If all good| L[GitHub Release<br>(tag & notes)];
-    L --> M[Project Board Updated<br>(Done)];
+    I --> |"Trigger CD (Actions)"| K[Deploy to Environment];
+    K --> |If all good| L["GitHub Release<br>(tag & notes)"];
+    L --> M["Project Board Updated<br>(Done)"];
 ```
 
 *(The diagram illustrates the flow: ideas become Issues, which are managed on a Kanban board; developers create branches and PRs for each Issue; PRs undergo CI (Actions) and review; upon merge, the Issue is closed and deployment occurs via Actions, culminating in a tagged Release. The Project board and Issue states are updated throughout via automation.)*
